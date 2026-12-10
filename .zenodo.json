@@ -1,0 +1,36 @@
+{
+  "title": "General-Position Lower Bounds, Mixed-Cut Exclusions, and Odd-Field Symmetry Obstructions for 3x3 Matrix Multiplication",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-10",
+  "license": "cc-by-4.0",
+  "description": "We establish new geometric lower-bound exclusions over C and odd-field symmetry obstructions for the 3x3 matrix multiplication tensor <3,3,3>. On the lower-bound side, we introduce a mixed-cut rank inequality 3 rank C(P) <= sum_s rank P(a_s) for linear maps P: M_3 -> M_{m,n} and prove via minimal graded free resolutions over C[x,y] that any decomposition whose first factors lie on a rational normal curve in P(M_3) = P^8 (in arbitrary projective coordinates) requires at least 27 terms; by Castelnuovo's lemma, every linear-general-position rank-19 profile satisfies dim span{a_s^{otimes 2}} >= 18. We construct an explicit 19-point configuration of invertible rank-3 matrices in linear general position defeating all 27,132 one-sided sextuple Koszul tests and the identity cut (rank sum 57), yet eliminated by a single 3x3 mixed cut. Combining the rational normal curve exclusion with rank-1 annihilator curves, matched Gale duality on 7-dimensional kernels, and Castelnuovo genus bounds in P^6, we prove that no rank-19 decomposition of <3,3,3> over C can have all three factor lists in linear general position, isolating the exact dependent-9 feasibility locus and two-sided matched-cut incidence geometry. On the odd-field side, motivated by the recent rank-23 closure over F_2 and rank-22 lower bound over Z (forcing any rational rank-22 scheme outside Z_{(2)}), we prove an algebraic incompatibility between two free Heisenberg-Weyl conjugation orbits and cyclic factor symmetry at rank 22, certify exhaustively that neither the K x <tau> (1+3+6+12) nor the grade-rotating tetrahedral A_4 = K x| <eta> (4+6+12) symmetry ansatz admits a rank-22 solution over F_3, and introduce smooth-conic 3 <-> 3 rebasing moves available only in characteristic different from 2.",
+  "keywords": [
+    "matrix multiplication",
+    "tensor rank",
+    "mixed cuts",
+    "rational normal curves",
+    "Gale duality",
+    "finite fields"
+  ],
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/tensor-rank-3x3-matrix-multiplication-general-position-and-odd-field-obstructions/releases/tag/v1.0.0",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}

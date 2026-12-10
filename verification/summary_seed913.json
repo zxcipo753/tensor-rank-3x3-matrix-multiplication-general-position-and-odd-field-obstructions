@@ -1,0 +1,29 @@
+{
+  "general_position_and_bad_pair": {
+    "bad_pair_dim": 8,
+    "pi_kernel_dim": 9,
+    "status": "PASS"
+  },
+  "koszul_and_hankel": {
+    "block_hankel_ranks": [
+      3,
+      6,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3
+    ],
+    "sextuples_checked": 12,
+    "status": "PASS"
+  },
+  "odd_field_identities_and_weyl": {
+    "a4_partial_witness": "EXACT_DDD_AND_ALL_DG_BLOCKS",
+    "status": "PASS",
+    "weyl_max_err": 6.1091525498627696e-15
+  },
+  "overall": "PASS",
+  "seed": 913
+}

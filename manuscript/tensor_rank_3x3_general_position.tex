@@ -1,0 +1,1171 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={General-Position Lower Bounds, Mixed-Cut Exclusions, and Odd-Field Symmetry Obstructions for 3 x 3 Matrix Multiplication},
+  pdfauthor={Peiwei Wu and Qian Peng}
+}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.3em}
+\raggedbottom
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\ann}{ann}
+\DeclareMathOperator{\Tor}{Tor}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cut}{\mathcal C}
+\newcommand{\MM}{M_3}
+\newcommand{\T}{\mathsf T}
+
+\title{General-Position Lower Bounds, Mixed-Cut Exclusions, and Odd-Field
+Symmetry Obstructions for $3 \times 3$ Matrix Multiplication}
+\author{Peiwei Wu\thanks{ORCID:
+\href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}
+\and
+Qian Peng\thanks{Corresponding author:
+\href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.
+ORCID: \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a hypothetical 19-product algorithm for complex \(3\times3\) matrix
+multiplication, some nine coefficient vectors in one of the three modes
+must be dependent. The proof restricts multiplication to a curve of
+rank-one inputs and pairs the Gale spaces of the surviving terms.
+A second obstruction applies without a general-position assumption:
+if the coefficient points in one mode lie on a rational normal curve,
+in any projective coordinates, at least 27 terms are necessary.
+Nine block-Hankel cuts suffice for this conclusion. We contrast these
+results with a configuration of 19 invertible matrices that satisfies
+every one-sided substitution test obtained from an ordinary Koszul
+flattening on the surviving slice space. We also determine the
+dimension of a two-sided product-space incidence locus, prove a
+Weyl-phase obstruction to cyclically symmetric algorithms, and give
+exact finite-field exclusions for two specified orbit families.
+Neither an unconditional complex rank lower bound of 20 nor an
+unrestricted rank-22 upper bound follows.
+\end{abstract}
+
+\section{Introduction and statements}
+
+Let \(M=\langle3,3,3\rangle\). We use the entrywise pairing
+\(\langle A,X\rangle=\tr(A^tX)\) to identify matrix spaces with their
+duals. A length-\(r\) algorithm is an identity
+\begin{equation}
+ XY=\sum_{s=1}^r \langle a_s,X\rangle\langle b_s,Y\rangle c_s .
+ \label{eq:algorithm}
+\end{equation}
+Rank is the least such length. Over a ring the coefficients in this
+identity must belong to the ring. Over \(\C\), border rank allows a
+limit of length-\(r\) tensors. When permuting the three modes we
+transpose the output convention in \eqref{eq:algorithm}, so the
+coefficient tensor is
+\begin{equation}
+ \T=\sum_{i,j,k=0}^2 E_{ij}\otimes E_{jk}\otimes E_{ki}.
+ \label{eq:cyclic}
+\end{equation}
+A transpose or a change of bases does not affect linear general
+position: for a list in \(\PP^8\) of length at least nine this means
+that every nine representatives are independent.
+
+Strassen's algorithm \cite{Strassen} established that the number of
+scalar products needed for matrix multiplication can be smaller than
+the number in the entrywise formula. For \(M\), Laderman's integral
+algorithm uses 23 products \cite{Laderman}, and Bl\"aser proved the
+lower bound 19 over any field \cite{Blaeser}. The complex border-rank
+bounds are \(17\le\underline R_{\C}(M)\le20\)
+\cite{CHL,Smirnov}; the distinction between exact and limiting
+decompositions is important here \cite{Landsberg}. The characteristic-two
+result \(R_{\F_2}(M)=23\) is reported by Rudich and Rousseau \cite{RR}
+and Tomar \cite{Tomar}. Together with Laderman's algorithm it gives
+\(R_{\Z}(M)=23\). In fact any rational algorithm of length at most 22
+must use a coefficient outside \(\Z_{(2)}\), the rationals with odd
+denominator: otherwise its reduction modulo two would be an algorithm
+of the same or smaller length. This observation motivates working in
+odd characteristic as well as over \(\C\); it is not an existence
+argument over either. Our lower-bound proofs do not use the
+characteristic-two result.
+
+\begin{theorem}[General-position exclusion]\label{thm:gp}
+No length-19 decomposition of \(M\) over \(\C\) has all three factor
+lists in linear general position in \(\PP^8\).
+\end{theorem}
+
+The next theorem supplies the last step of the proof. If
+\(P:\MM\to M_{m,n}\) has entries \(P_{uv,ij}\), write
+\(\cut(P)_{(u,j),(v,i)}=P_{uv,ij}\).
+
+\begin{theorem}[Mixed cuts and rational normal curves]\label{thm:rnc}
+Every decomposition \eqref{eq:algorithm} satisfies
+\[
+ 3\rank\cut(P)\ \le\ \sum_s\rank P(a_s)
+\]
+for every \(P\). Over \(\C\), if the points in one mode lie on a
+rational normal curve in \(\PP^8\), then \(r\ge27\), independently
+of the projective coordinates of the curve. In a length-19
+decomposition a mode in linear general position must satisfy
+\(\dim\Span\{a_s^{\otimes2}\}\ge18\), with the corresponding notation
+in the other modes.
+\end{theorem}
+
+\begin{theorem}[One-sided Koszul tests]\label{thm:koszul}
+Among the dimension ceilings for a substitution to \(d\) slice
+labels followed by the order-\(p\) Koszul flattening on those labels,
+only \(d=3,\ p=1\) allows a bound of 20. At length 19 it imposes a
+cubic Pl\"ucker equation on every net annihilating six terms.
+There are 19 invertible matrices in linear general position over
+\(\C\) satisfying all these equations, all the one-sided tests just
+described, and all scalar mixed cuts. One \(3\times3\) mixed cut
+excludes this configuration.
+\end{theorem}
+
+\begin{theorem}[Matched cuts and the dependent-nine locus]\label{thm:matched}
+Simultaneous restrictions in two modes satisfy the matrix-valued
+inequality \eqref{eq:matched} below. In particular, five kills in the
+first mode and six disjoint kills in the second leave a product
+space of dimension at most eight at length 19. The locus of pairs
+with this product-space defect has dimension 34 in
+\(\Gr(4,\MM)\times\Gr(3,\MM)\) over \(\C\), of dimension 38.
+Existence of a complex length-19 algorithm is equivalent to the
+dependent-nine feasibility system \eqref{eq:wall}.
+\end{theorem}
+
+\begin{theorem}[Orbit exclusions]\label{thm:sym}
+Over \(\C\), two free orbits of simultaneous Weyl conjugations
+cannot occur in a length-22 orbit decomposition also invariant under
+cyclic permutation of the factors. Over \(\F_3\), exhaustive
+enumeration gives no solution to the sign-cyclic \(1+3+6+12\)
+system \eqref{eq:signsystem} or to the grade-rotating tetrahedral
+\(4+6+12\) system \eqref{eq:tetra}. In the latter system the
+length-six seed is in the three positive eigenspaces of its sign
+stabilizer.
+\end{theorem}
+
+The eigenspace qualification in Theorem~\ref{thm:sym} is part of the
+family definition. Neither an orbit budget alone nor a numerical
+failure to fit a tensor is a nonexistence certificate. The
+unconditional inequality \(R_{\C}(M)\ge20\) and the existence of a
+length-22 algorithm over \(\C\) or \(\F_3\) remain open.
+
+\section{Mixed cuts and the rational normal curve}
+
+Apply \(P\) in the first slot of \eqref{eq:cyclic} and put the row
+index of its image on the second-mode side of a matrix cut and the
+column index on the third-mode side. The entries of the resulting
+matrix, in rows \((u,j,k)\) and columns \((v,k',i)\), are
+\(\delta_{kk'}P_{uv,ij}\). Thus its rank is \(3\rank\cut(P)\).
+On a simple tensor the matrix is a Kronecker product of \(P(a_s)\)
+with a rank-at-most-one matrix. Rank subadditivity proves the mixed-cut
+inequality. In particular, taking \(P\) to be the identity gives
+\(\sum_s\rank a_s\ge27\). The same construction applies in the
+other two modes by cyclic symmetry.
+
+\subsection{A block-Hankel rank lemma}
+
+\begin{lemma}\label{lem:hankel}
+Let \(X_0,\ldots,X_8\) be any basis of \(\MM(\C)\). For
+\(0\le p\le8\), form the block matrix with \((u,v)\)-block
+\(X_{u+v}^t\), \(0\le u\le p,\ 0\le v\le8-p\). At least one of
+the nine matrices has rank at least nine.
+\end{lemma}
+
+\begin{proof}
+Put \(S=\C[x,y]\), graded by total degree. Let \(L:S_8\to\MM\)
+send \(x^{8-k}y^k\) to \(X_k^t\). Define a quotient \(N\) of
+\(S^3\) as follows. In degree \(d\le8\), quotient by the vectors
+\((h_i)\) such that
+\[
+                  \sum_{i=1}^3 L(qh_i)e_i=0
+                       \quad\text{for all }q\in S_{8-d}.
+\]
+In degrees above eight take the zero quotient. These kernels form a
+submodule by the multiplication test. In monomial bases the degree
+\(d\) test matrix is the matrix of the lemma with \(p=8-d\); its
+rank is \(h(d)=\dim N_d\). In particular \(h(0)=h(8)=3\), since
+the \(X_k\) span all matrices.
+
+The socle of \(N\) is \(N_8\). Indeed if \(xv=yv=0\) in degree
+\(d+1\) with \(d<8\), then \(v=0\), since
+\(S_{8-d}=xS_{7-d}+yS_{7-d}\). We spell out the resulting minimal
+graded resolution, using the two-variable syzygy theorem and the
+Koszul computation of graded Betti numbers \cite{Eisenbud}:
+\[
+ 0\longrightarrow S(-10)^3
+ \longrightarrow \bigoplus_{j=1}^6 S(-b_j)
+ \xrightarrow{D} S^3\longrightarrow N\longrightarrow0 ,
+ \qquad 1\le b_1\le\cdots\le b_6\le9 .
+\]
+There are no terms beyond homological degree two.
+The last generators, given by \(\Tor^S_2(N,\C)\), are the socle
+shifted by two, by the two-element Koszul complex. The middle rank is
+six on taking ranks over the fraction field. There are no degree-zero
+relations, and relations of degrees at most nine generate the kernel,
+since it contains the entire degree-nine part of \(S^3\).
+
+We claim \(B=b_1+b_2+b_3\ge9\). Suppose \(B\le8\). If the first
+three columns of \(D\) are dependent over the fraction field, take a
+minimal dependent subset and independent rows on which its rank is
+one less than its size. Signed maximal minors give a nonzero
+homogeneous relation of total degree at most \(B\), impossible since
+relations among the columns first occur in degree ten. Otherwise
+their determinant \(\delta\in S_B\) is nonzero. The adjugate shows
+that \(\delta e_i\) lies in the defining kernel for each \(i\).
+Thus \(L(q\delta)=0\) for every \(q\in S_{8-B}\), contrary to
+injectivity of \(L\). Finally the resolution gives
+\[
+ h(b_3-1)=3b_3-\sum_{j=1}^6\max(b_3-b_j,0)=B .
+\]
+Since \(0\le b_3-1\le8\), this proves the claim about the cuts.
+\end{proof}
+
+A rational normal curve in \(\PP^8\) is a projective transform of
+the degree-eight Veronese image of \(\PP^1\). For any such curve
+there are dual basis matrices \(X_k\) with
+\(\langle a(t),X_k\rangle=t^k\) on an affine parametrization, up
+to the common scaling of the representative. Set
+\[
+ P_p(A)_{uv}=\langle A,X_{u+v}\rangle,\qquad
+                0\le u\le p,\quad 0\le v\le8-p .
+\]
+The images of curve points have rank one, also at infinity by
+homogenization. The crossed matrices are exactly those of
+Lemma~\ref{lem:hankel}. The winning cut has left side at least 27
+and right side \(r\), proving the curve exclusion.
+
+\subsection{The quadratic Hilbert function}
+
+We give the relevant case of Castelnuovo's lemma to make the
+general-position consequence precise. For 19 points in linear general
+position in \(\PP^8\), any 17 of their symmetric squares are
+independent: separate any one of the 17 by a product of two
+hyperplanes covering the other 16 in groups of eight. Suppose now
+that the rank of the 19 squares is at most 17, hence exactly 17.
+The two-dimensional relation space has independent restrictions to
+any two coordinates, since a relation cannot vanish at two
+coordinates. Choose a relation \((u_s)\) of full support and a second
+relation \((v_s)\); the \(t_s=v_s/u_s\) are pairwise distinct.
+
+Rescale column \(a_s\) by \(\sqrt{u_s}\). Let \(W\subset\C^{19}\)
+be the nine-dimensional row space of the resulting matrix and let
+\(T=\diag(t_s)\). The square relations say \(W+TW\subset W^\perp\)
+for the ordinary bilinear dot product. Thus \(\dim(W+TW)\le10\).
+Define \(W_j=\{w:T^kw\in W,\ 0\le k\le j\}\).
+The first drop from \(W_0\) to \(W_1\) is at most one, and the map
+induced by \(T\) injects \(W_j/W_{j+1}\) into \(W_{j-1}/W_j\).
+There exists \(0\ne w\in W_8\). Every nonzero word of \(W\) has
+support at least 11 by general position. Consequently
+\(w,Tw,\ldots,T^8w\) are independent by Vandermonde and span \(W\).
+The support of \(w\) is now all 19 positions, since no column is
+zero. This is a scaled Vandermonde presentation of the points, so
+they lie on a rational normal curve. The exclusion just proved rules
+out this case at length 19 and finishes Theorem~\ref{thm:rnc}.
+
+\section{Three kills, Gale spaces, and general position}
+
+We record two curve facts used in the proof. The arithmetic genus
+bounds below concern the image curve, not just the genus of its
+normalization.
+
+\begin{lemma}\label{lem:curve}
+Let \(Y\subset\PP^n_{\C}\) be an integral nondegenerate curve,
+\(n\ge2\), of degree \(b\). Its general hyperplane section consists
+of \(b\) points in linear general position in the hyperplane. In
+particular \(b\ge n\). If \(b-1=k(n-1)+s,\ 0\le s<n-1\), then
+\[
+             p_a(Y)\le\pi(b,n)=(n-1)\binom{k}{2}+ks .
+\]
+A nondegenerate curve of degree \(n\) is a rational normal curve.
+\end{lemma}
+
+\begin{proof}
+We recall the uniform-position argument and the genus calculation
+\cite{ACGH}. Over the open set of transverse hyperplanes avoiding
+the singular points the section points form a finite cover. Its
+monodromy is doubly transitive: the incidence of two ordered,
+distinct smooth points and a hyperplane through them is irreducible,
+being a projective bundle before restriction to this open set.
+There is also a transposition. Indeed the tangent-hyperplane
+incidence over the smooth curve has dimension \(n-1\), is
+irreducible, and has finite generic fiber over its image since no
+hyperplane contains the curve. At a general point \((z,H)\) the
+projection is unramified onto the smooth locus of its image, in
+characteristic zero. Differentiating \(H(z)=0\) shows that the
+tangent space of the image there is \(\dot H(z)=0\), by equality of
+dimensions. This determines \(z\), giving a unique general contact
+point. The contact order is two: higher contact would give a
+vertical tangent vector by varying \(z\) to first order with \(H\)
+fixed. A general such hyperplane misses the finitely many singular
+points; otherwise the dual hypersurface would be a hyperplane with
+a fixed contact point by the same tangent-space calculation. Local
+monodromy transverse to the ordinary contact interchanges the two
+nearby roots. Double transitivity and the transposition give the
+full symmetric group.
+
+It follows that on a general section the rank of any subset of a
+given size is independent of the subset: the cover of ordered
+subsets is irreducible and the maximal-rank condition is open.
+The section spans its hyperplane, since on the normalization two
+linear sections vanishing on the entire transverse divisor are
+proportional. This proves the linear general position assertion.
+On \(b\) such points in \(\PP^{n-1}\) the Hilbert function in degree
+\(j\) is at least \(\min(b,1+j(n-1))\), by separating a point of
+a subset of that size with a product of \(j\) hyperplanes.
+Multiplication by the hyperplane equation is injective on the
+homogeneous coordinate ring of \(Y\); its quotient maps onto the
+coordinate ring of the section. Taking successive differences of
+the Hilbert function of \(Y\), eventually \(bj+1-p_a(Y)\), gives
+\[
+ p_a(Y)\le\sum_{j\ge1}\max(0,b-1-j(n-1))=\pi(b,n).
+\]
+The normalization sequence shows that \(p_a\) is at least the genus
+of the normalization plus the number of singular points. For
+\(b=n\) the bound is zero, so \(Y\) is smooth rational and the
+\(n+1\) linear sections give the complete series of degree \(n\).
+\end{proof}
+
+For a full-row-rank matrix of point representatives, the
+\emph{Gale points} are the coordinate functionals on its kernel,
+taken projectively. Equivalently a matrix of Gale representatives
+has row space the kernel. We will use the following formula. If a
+scaled Vandermonde matrix has \(N\) columns and rows
+\((w_s t_s^i)_s,\ 0\le i<k\), its orthogonal code is a scaled
+Vandermonde of dimension \(N-k\), with weights
+\[
+                    w'_s=\frac{1}{w_s\prod_{j\ne s}(t_s-t_j)} .
+\]
+Indeed interpolation and comparison of coefficients of degree \(N-1\)
+give \(\sum_s t_s^h/\prod_{j\ne s}(t_s-t_j)=0\) for
+\(0\le h\le N-2\); the ranks give equality of codes. A change of
+parameter avoids infinity for a finite list. In particular 11 points
+in linear general position in \(\PP^8\) lie on at most one rational
+normal curve. For any such curve the two-row Gale matrix determines
+their parameters up to a common projectivity of \(\PP^1\). After
+this projectivity the two complete degree-eight embeddings differ
+by a projectivity of \(\PP^8\) fixing a projective frame among the
+given points, hence by the identity.
+
+\subsection{Restriction to rank-one inputs}
+
+Assume for contradiction that all three lists in \eqref{eq:algorithm}
+at length 19 are in linear general position. A rank-one matrix
+\(X=uv^t\ne0\) kills at most four A terms. In fact, the number
+\(l\) surviving is at least 11 by general position in A. The
+surviving B and output matrices both have rank nine. The slice
+\(Y\mapsto XY\), of rank three, factors through these two matrices
+with an invertible diagonal between them. The rank inequality for
+a product gives \(3\ge18-l\), proving the assertion.
+
+Fix any three A indices \(I\). In \(\PP^2_u\times\PP^2_v\) impose
+the three divisors \(\langle a_i,uv^t\rangle=0,\ i\in I\).
+The intersection has pure dimension one: the dimension theorem
+gives the lower bound on components, and any component of dimension
+at least two meets two more hyperplanes of the Segre embedding,
+contradicting the four-kill bound. Its cycle is the proper
+intersection of three divisors of class \(H_u+H_v\), where \(H_u,H_v\)
+are the two hyperplane classes. Intersecting with each of these
+classes gives total bidegrees \((3,3)\), counting multiplicities.
+
+Let \(D\) be the smooth normalization of a reduced irreducible
+component, and write
+\[
+ p=\deg_D H_u,\qquad q=\deg_D H_v,\qquad
+ L=\OO_D(1,1),\qquad e=\deg L=p+q>0 .
+\]
+Write \(S\) for the complementary 16 indices and
+\(\ell_s=\langle a_s,uv^t\rangle|_D\) for their sections of \(L\).
+None is identically zero. Otherwise a further section, which must
+have a zero since \(e>0\), gives a fifth kill. The zero divisors
+\(D_s\) have degree \(e\) and pairwise disjoint supports, again
+by the four-kill bound.
+
+\subsection{The matched pairing}
+
+Let \(B,C\) denote the nine-row B and output matrices on \(S\),
+with kernels \(G_B,G_C\) of dimension seven. Their Gale points are
+in linear general position in \(\PP^6\): projection of a kernel
+onto any seven coordinates is an isomorphism since the complementary
+nine columns are independent. We construct two maps
+\[
+             \phi:D\to\PP(G_C^*),\qquad
+             \psi:D\to\PP(G_B^*).
+\]
+The input kernel bundle \(K_v\) is the kernel of the surjection
+from the trivial nine-bundle to \(\OO_D(0,1)^3\) given by
+\(Y\mapsto v^tY\). Thus it has rank six and degree \(-3q\).
+There is a subbundle
+\[
+       \diag(\ell_s) B^t(K_v\otimes L^{-1})
+                         \ \subset\ G_C\otimes\OO_D .
+\]
+The inclusion follows from \eqref{eq:algorithm}; it has constant
+rank six because even after dropping any single column the B
+columns span. The quotient line defines \(\phi\), with degree
+\(6e+3q\). Modulo the divisor \(D_s\) the subbundle equals the
+kernel of coordinate \(s\) on \(G_C\): it is contained in that
+kernel and has full fiber rank there. Consequently \(D_s\) maps
+\emph{scheme-theoretically} to Gale point \(s\). Transposing the
+slice map, whose transpose in entrywise coordinates is
+\(Z\mapsto X^tZ\), gives \(\psi\) of degree \(6e+3p\), with the
+same divisor property. Both maps are nondegenerate.
+
+Off the zeros of the sections, in any trivialization of \(L\),
+consider the pairing
+\begin{equation}
+           G_C\times G_B\longrightarrow\C,\qquad
+                 (x,y)\longmapsto\sum_{s\in S}x_sy_s/\ell_s .
+ \label{eq:pairing}
+\end{equation}
+A left-kernel vector satisfies
+\(\diag(\ell_s)^{-1}x\in G_B^\perp=\im B^t\). Thus it is
+\(\diag(\ell_s)B^tY\) with \(XY=0\), precisely the
+six-dimensional subspace used for \(\phi\). The transposed argument
+identifies the right kernel. The pairing has rank one and represents
+the Segre point \(\phi\otimes\psi\). By \eqref{eq:pairing} its
+image lies in the projectivization of the span of the 16 outer
+products of the matched Gale functionals. This persists on the
+whole curve by closure. Equivalently, the products of the two
+seven-dimensional coordinate series span a space of sections of
+dimension at most 16. Indeed the linear relations on the Segre
+image are exactly the linear relations among those products.
+
+\subsection{Degree and fiber lengths}
+
+Let \(m\) be the larger of the two line-bundle degrees. If \(m\ge15\),
+the map of that degree is not birational onto its image. To see
+this, denote its coordinate series by \(F\) and the other by \(H\).
+Under birationality, a general hyperplane cuts out \(m\) distinct
+points \(T\) on \(D\), avoiding the exceptional points. After
+trivializing at these points, \(F|_T\) is a six-dimensional
+evaluation space with every six coordinates independent by
+Lemma~\ref{lem:curve}. Write \(h=\dim H|_T\); then \(6\le h\le7\)
+because the bundle for \(H\), twisted by \(-T\), has degree at most
+zero and thus at most one independent section.
+
+Choose \(h\) positions on which \(H|_T\) restricts isomorphically,
+and five more positions outside them. A word of \(F|_T\) can be
+chosen zero at the five and nowhere else, by independence of any
+six coordinates. Its products with \(H|_T\) give \(h\) dimensions
+zero on the five positions. Products also surject onto those
+positions: use a word of \(H|_T\) nonzero everywhere, which exists
+by basepoint freeness over an infinite field, and vary the word of
+\(F|_T\). Thus the restricted products have dimension at least
+\(h+5\). But the hyperplane defining \(T\) times \(H\) gives seven
+independent products vanishing there. The restricted dimension is
+at most \(16-7=9\), a contradiction.
+
+Write \(d\) for the degree onto the image of the degree-\(m\) map
+and \(b\) for the degree of its image, so \(db=m\) and \(b\ge6\).
+If \(d<e\), all 16 Gale points on that image are singular:
+a smooth-point fiber has length \(d\) and cannot contain \(D_s\)
+of length \(e\). This test uses distinct Gale points, not just
+distinct indices. In particular \(d<e\) is impossible if \(b\le15\),
+since \(\pi(15,6)=13\).
+
+We now exhaust the possibilities needed from the component cycle.
+\begin{enumerate}[label=(\roman*)]
+\item If \(p=0\) or \(q=0\), the component is a line: on the fiber
+of the constant projection the three defining equations are linear
+and there is no plane component. One map then has degree six and
+nondegenerate image in \(\PP^6\); its image is a rational normal
+curve.
+\item For \((p,q)=(1,1)\) we have \(m=15\). No factorization
+\(15=db\) has \(d>1,\ b\ge6\), and birationality has been
+excluded.
+\item For \((3,3)\), \(m=45,\ e=6\). The possibilities with
+\(d>1,\ b\ge6\) have \(d=3,5\), respectively \(b=15,9\).
+Both violate the singular-point test.
+\item For \((1,2)\) or \((2,1)\), \(m=24,\ e=3\).
+The possibilities are \(d=2,3,4\). The first violates the
+singular-point test. For \(d=3\), \(b=8\) and \(\pi(8,6)=2\).
+At least 14 Gale points are smooth. Their divisors \(D_s\) are
+whole fibers because \(d=e\). The curve \(D\) is rational, since
+one projection has degree one with line image, and hence the
+normalization of the image of the degree-\(m\) map is rational
+as well. The sections \(\ell_s\) for the smooth indices belong
+to one pencil: their divisors are pullbacks of points under the
+same map to \(\PP^1\), and a section with prescribed full divisor
+is unique up to scalar. Those at least 14 A indices span the
+entire nine-dimensional space of linear forms. Their restrictions
+cannot belong to a pencil, since the component of the Segre
+embedding is a curve of degree three and is not a line.
+This leaves \(d=4,\ b=6\), a rational normal image.
+\end{enumerate}
+If neither a line nor a \((1,1)\) component occurs, every component
+has positive bidegrees with sum at least three. The total \((3,3)\)
+allows only a single \((3,3)\) or the pair \((1,2),(2,1)\), also
+when counting multiplicities. Thus the cases suffice.
+
+For every killed triple \(I\) we have either a contradiction or 16
+Gale points on one side on a rational normal curve. By the
+scaled-Vandermonde duality above, the corresponding 16 original
+points in B or C are then on a rational normal curve in \(\PP^8\).
+Assign that side to the triple, choosing either if necessary.
+Complements of any two triples intersect in at least 13 indices.
+The uniqueness through 11 points shows that all complements assigned
+B use the same B-curve, and similarly for C. If neither whole list
+is on a curve, choose an index outside the B-curve and an index
+outside the C-curve, using an arbitrary index for an unused side.
+A triple avoiding both indices can have neither assignment.
+It follows that a whole mode lies on a rational normal curve,
+contrary to Theorem~\ref{thm:rnc}. This proves
+Theorem~\ref{thm:gp}.
+
+\section{One-sided substitution and its counterprofiles}
+
+For a subspace \(U\subset\MM\) of slice parameters let \(d=\dim U\).
+The restricted tensor has matrix slices \(I_3\otimes X,\ X\in U\),
+up to ordering. Its rank is at most the number of surviving terms,
+that is, the number with \(a_s|_U\ne0\). Substitution credit for
+killing terms is available only for terms that actually vanish.
+
+The order-\(p\) exterior map on the \(d\) slice labels takes a
+source of dimension \(9\binom dp\) to a target of dimension
+\(9\binom d{p+1}\). Its rank cost per surviving simple is
+\(\binom{d-1}p\), by wedging with one vector. The exact
+\emph{size ceiling}, including \(9-d\) independent kills, is
+therefore
+\[
+ 9-d+\max_{0\le p<d}
+ \left\lceil9\min\left(\frac d{d-p},\frac d{p+1}\right)\right\rceil .
+\]
+Its values are as follows; a ceiling is not an assertion of
+attainment on every restriction.
+\[
+\begin{array}{c|rrrrrrrrr}
+ d&1&2&3&4&5&6&7&8&9\\ \hline
+ \text{ceiling}&17&16&20&17&19&17&18&16&17
+\end{array}
+\]
+
+Only \(d=3,\ p=1\) remains as a possible certificate of 20.
+For a basis \(X,Y,Z\) of the net the map is three copies of
+\[
+ K(X,Y,Z)=\begin{pmatrix}0&Z&-Y\\-Z&0&X\\Y&-X&0\end{pmatrix}.
+\]
+If \(X\) is invertible, eliminating two block variables gives
+\(\rank K=6+\rank(ZX^{-1}Y-YX^{-1}Z)\). Rank nine is possible:
+take \(X=I,\ Y=\diag(0,1,2)\), and \(Z\) a cyclic permutation
+matrix. At length 19, six killed terms leave at most 13 pairs of
+exterior ranks, so \(3\rank K\le26\). Consequently
+\begin{equation}
+                   \det K(X,Y,Z)=0 .
+ \label{eq:sextuple}
+\end{equation}
+Under \(g\in\mathrm{GL}_3\) on the slice labels the determinant
+scales by \((\det g)^3\), by the actions on exterior degrees two
+and one. By the minors description of \(\mathrm{SL}_3\)-invariants
+of vectors it is a polynomial in the three-row minors, homogeneous
+of degree three in those minors since its entry degree is nine.
+This is the cubic Pl\"ucker equation. On the annihilator of six
+independent points the coordinates are the complementary six-row
+minors up to common scale and signs. In this form a dependent
+sextuple satisfies the equation automatically. The exterior test
+itself is a mixed cut: project to the net and take \(P\) to be
+exterior multiplication from degree one to degree two.
+
+\subsection{A Vandermonde profile}
+
+Identify \(X\) with \(p_X(t)=\sum_{i,j=0}^2 X_{ij}t^{i+3j}\).
+At 19 distinct finite parameters take \((a(t))_{ij}=t^{i+3j}\).
+Every nine points are independent. For any six killed evaluations
+let \(f\) be the monic polynomial with those six roots. The net
+has polynomial basis \(f,tf,t^2f\). With out-of-range coefficients
+set to zero, its entries are \(f_{i+3j-k}\) for slice \(k\).
+After row reversal these are symmetric in \(k,i\). Such symmetry
+forces Koszul determinant zero: using the symmetric matrix-index
+slot for contraction, the identity vector
+\(\sum_i e_i\otimes e_i^*\) maps to zero by antisymmetrization.
+Transposing all matrix slices transposes the Koszul matrix up to
+sign, so the choice of contraction convention is immaterial.
+This example fails the identity mixed cut, since each evaluation
+matrix has rank one.
+
+\subsection{An invertible profile}
+
+Put \(F(z)=\prod_{h=0}^8(z-h)\), \(J_j=\{3j,3j+1,3j+2\}\), and
+\[
+ \ell_j(p)=\sum_{h\in J_j}p(h)/F'(h),\qquad
+                 X(p)_{ij}=\ell_j(z^ip).
+\]
+Evaluation at the nine nodes followed on each triple by a weighted
+Vandermonde is invertible. Hence \(X\) identifies degree-at-most-eight
+polynomials with \(\MM\). Define \(a(t)\) by
+\(\langle a(t),X(p)\rangle=p(t)\). Write
+\(D_j(z)=\prod_{h\in J_j}(z-h)=z^3+b_jz^2+c_jz+d_j\).
+Column \(j\) of \(a(t)\) is
+\[
+ \frac{F(t)}{D_j(t)}
+       \begin{pmatrix}t^2+b_jt+c_j\\ t+b_j\\1\end{pmatrix}.
+\]
+Indeed the vector lists the coefficients, in increasing degree in
+\(z\), of \((D_j(t)-D_j(z))/(t-z)\). Substitution at \(z=h\)
+in the pairing now gives the Lagrange interpolation formula at \(t\).
+
+Take \(t=10,\ldots,28\). Every nine are independent, and all 19
+matrices are invertible: removing the nonzero column factors and
+performing row operations reduces the columns to \((c_j,b_j,1)^t\).
+The pairs \((b_j,c_j)=(-3,2),(-12,47),(-21,146)\) are not
+collinear. Thus the sum of ordinary ranks is 57. For each sextuple
+the annihilator basis is \(X(z^kf),\ 0\le k\le2\). Its entries
+\(\ell_j(z^{i+k}f)\) are symmetric in \(i,k\). This proves
+\eqref{eq:sextuple} on all \(\binom{19}{6}=27{,}132\) sextuples.
+
+For either profile at most \(9-d\) points vanish on any nonzero
+\(d\)-space. The ceiling table handles all \(d\ne3\). At \(d=3\),
+if fewer than six vanish there are at least 14 survivors, enough
+even for the full Koszul rank 27. If six vanish, the local rank is
+at most eight by the net calculation. Thus every one-sided test
+in Theorem~\ref{thm:koszul} passes. Scalar cuts pass as well: a
+nonzero functional has at least 11 surviving points, whereas its
+crossed rank is at most three.
+
+Nevertheless define \(P(A)_{uv}=\langle A,X(z^{u+3v})\rangle\),
+\(0\le u,v\le2\). Its image on \(a(t)\) has entries \(t^{u+3v}\)
+and rank one. Its crossed matrix has entries
+\[
+          \cut(P)_{(u,j),(v,i)}
+             =\ell_j(z^{u+3v+i})=X(z^{3v+i})_{uj}.
+\]
+This is the invertible matrix of the isomorphism \(X\), up to
+indexing. The mixed cut requires \(27\le19\), proving the exclusion.
+For comparison, the nine consecutive block-Hankel ranks of
+Lemma~\ref{lem:hankel} for \(X_k=X(z^k)\), in increasing \(p\),
+are \(3,6,9,8,7,6,5,4,3\). For \(p\ge2\) the rows of evaluations
+on the triples span all nine node coordinates and the columns
+evaluate the monomials of degrees \(0,\ldots,10-p\). For \(p=0,1\)
+these columns span all node coordinates and the row ranks are
+\(3(p+1)\). This also gives the ranks without determinant expansion.
+
+\section{Two-sided restrictions and the remaining feasibility locus}
+
+Use bases \(X_\alpha,Y_\beta\) of slice-parameter spaces \(U,V\) in
+the first two modes, respectively. For any equally sized rectangular
+matrices \(Q_\alpha\) set
+\[
+ H_{(u,\beta),(v,k,i)}
+       =\sum_\alpha (Q_\alpha)_{uv}(X_\alpha Y_\beta)_{ik}.
+\]
+The contribution of term \(s\) is the Kronecker product of its
+\(Q\)-image with the outer product of the restricted B-vector and
+the output vector. Therefore
+\begin{equation}
+ \rank H\ \le\
+ \sum_{s:\,b_s|_V\ne0}
+        \rank\left(\sum_\alpha\langle a_s,X_\alpha\rangle Q_\alpha\right).
+ \label{eq:matched}
+\end{equation}
+Choosing \(Q_\alpha\) to be the distinct standard basis columns
+identifies the left side with \(\dim\Span(UV)\). Kill five A indices
+and six disjoint B indices. At length 19 only eight terms can
+survive, giving the product-space defect even if the kills are not
+independent.
+
+\subsection{Incidence dimension for a single pair}
+
+For \(\dim U=4,\ \dim V=3\) the defect is equivalent to the
+existence of a projective matrix \(Z\) with \(T_Z U\subset V^\perp\),
+where \(T_Z X=X^tZ\). Let \(r=\rank Z,\ t=\dim T_Z U\).
+Choose \(Z\) of rank \(r\), then \(U\) with given image dimension,
+then \(V\) in \(\Gr(3,(T_Z U)^\perp)\). This parametrizes all
+witnessed pairs. For feasible \(t\) the dimension is
+\[
+       38+r(6-r)-1-(4-t)(3r-t)-3t.
+\]
+Indeed the projective rank-\(r\) matrices have dimension \(r(6-r)-1\).
+The map \(T_Z\) has rank \(3r\); specifying that \(U\) meet its
+kernel in dimension \(4-t\) costs \((4-t)(3r-t)\). This follows by
+choosing the kernel intersection, the image, and a lift of the
+image modulo the intersection. Restricting \(V\) costs \(3t\).
+Maximization over \(\max(0,4-(9-3r))\le t\le\min(4,3r)\)
+gives \(34,33,34\) for \(r=1,2,3\). The projection therefore has
+dimension at most 34. It attains 34 on the invertible-witness stratum.
+Take
+\[
+ \begin{split}
+ U&=\Span(I,E_{01},E_{12},E_{20}),\\
+ V&=\{\text{traceless diagonals}\}+\Span(E_{01}+E_{12}+E_{20}).
+ \end{split}
+\]
+Products with \(I\) give the traceless diagonals. Right multiplication
+of the three matrix units by diagonals gives those units, and their
+products with the displayed cyclic sum give the other three units.
+All products are traceless. Thus \(I\) is the unique projective
+witness. Product-span dimension eight is open in the witnessed
+stratum, and the projection there has zero-dimensional fibers.
+This proves the codimension four assertion. It makes no independence
+assumption about conditions arising from different index pairs.
+
+\subsection{Exact dependent-nine system}
+
+Flatten \(D_s=a_s\otimes b_s\) as columns of length 81. Define the
+linear projection \(\pi\) on such arrays by its value on simples,
+\[
+ (\pi D_s)_{ij,\ell k}=(a_s)_{ij}(b_s)_{\ell k}
+                         -\tfrac13\delta_{j\ell}(a_sb_s)_{ik}.
+\]
+Its kernel is exactly the nine-dimensional multiplication slice
+space of arrays \(\delta_{j\ell}Z_{ik}\), by summing on \(j=\ell\).
+By Theorem~\ref{thm:gp}, cyclic relabeling and permutation of terms
+put any length-19 algorithm on the locus
+\begin{equation}
+ \det[a_1\ \cdots\ a_9]=0,\qquad
+ \rank[D_s]=19,\qquad \rank[\pi D_s]\le10 ,
+ \label{eq:wall}
+\end{equation}
+where the first determinant uses vectorizations. Indeed a minimal
+decomposition has independent \(D_s\), since a dependence absorbs
+a term into the remaining output vectors. Length 19 is minimal if
+it occurs, by Bl\"aser's bound. The span of the \(D_s\) must contain
+the slice space. Conversely, the last two conditions in
+\eqref{eq:wall} force this containment by rank-nullity; linear
+solving then gives all the required output coefficients. This proves
+Theorem~\ref{thm:matched}. Emptiness of \eqref{eq:wall} has not been
+proved. In particular, a basis extraction in one mode cannot
+replace the uniform general-position hypothesis in the Gale argument.
+
+\section{Symmetry actions and exact orbit tests}
+
+We now work with \eqref{eq:cyclic}. Orbit decompositions are sums
+of orbits of \emph{actual} simple tensors, not projective tensors
+with arbitrary independent weights on the orbit. Use
+\[
+ \tau(A,B,C)=(B,C,A),\qquad s(A,B,C)=(A^t,C^t,B^t).
+\]
+They generate \(S_3\): reversal includes transposition and does not
+give a further independent factor of order two. Simultaneous
+matrix conjugations preserve the tensor as well.
+
+Table~\ref{tab:groups} lists the actions used for comparison. Orbit
+sizes in the second column are the stabilizer-index possibilities;
+they are not existence tests. The dimension is that of the invariant
+tensor space. The last column counts seed parameters on scaled
+charts for the indicated budget, using the largest count if the
+eigencharacters can vary. Counts are before imposing tensor
+equations or quotienting by ambient automorphisms. Conjugations
+labeled split require the displayed eigenvalues in the field.
+Signs are used only in odd characteristic.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}l l r l r@{}}
+\toprule
+Action & Sizes & Dimension & Example budget & Parameters\\
+\midrule
+\(\tau\) & \(1,3\) &249& \(1+7\cdot3\)&184\\
+\(s\) & \(1,2\)&378& \(2+10\cdot2\)&278\\
+\(\langle s,\tau\rangle\)& \(1,2,3,6\)&138& \(1+3+3\cdot6\)&95\\
+Split \(C_3\) conjugation& \(1,3\)&243& \(1+7\cdot3\)&182\\
+Signs \(K=C_2^2\)& \(1,2,4\)&183& \(2+5\cdot4\)&139\\
+Split \(C_4\) conjugation& \(1,2,4\)&183& \(2+5\cdot4\)&139\\
+\(K\times\langle\tau\rangle\)& \(1,2,3,4,6,12\)&63& \(1+3+6+12\)&48\\
+\(K\rtimes\langle\eta\rangle\)& \(1,3,4,6,12\)&61& \(4+6+12\)&45\\
+Weyl conjugations \(L_0\)& \(1,3,9\)&81& \(9+9+3+1\)&58\\
+\(L_0\times\langle\tau\rangle\)& \(1,3,9,27\)&33& two free \(L_0\)-orbits at 22& excluded\\
+\bottomrule
+\end{tabular}
+\caption{Invariant dimensions and rank-22 orbit budgets.}
+\label{tab:groups}
+\end{table}
+
+Here are the counts. A general simple has \(27-2=25\) parameters,
+a cyclically fixed simple is \(\lambda v^{\otimes3}\) of dimension
+nine, and a reversal-fixed simple is \(S\otimes B\otimes B^t\)
+with \(S=S^t\), of dimension \(6+9-1=14\). A cube fixed by both
+has dimension six. On tensor coordinates the identity, a nontrivial
+cycle and a reversal fix \(729,9,27\) entries, respectively; counting
+coordinate orbits gives the first three dimensions. Split conjugation
+by \(\diag(1,\omega,\omega^2)\) gives three grades of dimension
+three, and by \(\diag(1,i,-1)\) gives four grades of dimensions
+\(3,2,2,2\), indexed by differences of eigenvalue labels. Invariant
+grade triples sum to zero; a fixed simple has single grades with
+that sum and dimension \(d_a+d_b+d_c-2\). This gives the split
+counts, also giving the sign counts with grade group \(C_2^2\).
+The remaining rows are computed below. No averaging by three in
+characteristic three is used.
+
+\subsection{Weyl phases and cyclic factor symmetry}
+
+Work over \(\C\), fix a primitive cube root \(\omega\), and take the
+shift \(S\) and clock \(D\) with \(DS=\omega SD\). Conjugation by
+the Heisenberg group factors through \(L_0=\F_3^2\). Write
+\[
+ W_{(a,b)}=\omega^{ab/2}S^aD^b,\qquad
+ [(a,b),(c,d)]=bc-ad ,
+\]
+with exponent arithmetic in the index field \(\F_3\). Multiplication
+gives \(W_xW_y=\omega^{[x,y]/2}W_{x+y}\), and conjugation by \(W_h\)
+multiplies \(W_x\) by \(\omega^{[h,x]}\). The trace trilinear form
+on these inputs vanishes except at \(z=-x-y\), where it equals
+\(3\omega^{[x,y]/2}\). These are the 81 invariant coordinates.
+There are nine fixed triples under cyclic shift, giving
+\((81+2\cdot9)/3=33\) cyclic coordinate orbits. A free seed has
+25 parameters; a length-three seed is fixed by a subgroup of order
+three and its three factor supports are in affine character lines,
+giving at most \(3+3+3-2=7\) parameters. A singleton has one
+weight. This gives the indicated count of 58.
+
+Suppose there are two free conjugation orbits at length 22 and the
+multiset of terms is \(\tau\)-stable. Rotation must preserve each
+of the two orbits. In a representative its factors, as functionals
+on the Weyl basis, are proportional to a vector \(u\) and its
+translates by \(h,2h\) for some \(h\in L_0\): rotating the
+representative acts by a single conjugation on it. On a triple
+\((x,x+d,x+2d)\) of a line, \(d\ne0\), its orbit sum consequently
+has the form
+\[
+       \lambda u_xu_{x+d}u_{x+2d}\,\omega^{\ell(d)}
+\]
+for a linear form \(\ell\); indeed the phase depends on
+\((x+d)+2(x+2d)=-d\). Reversal replaces \(d\) by \(-d\).
+Choose \(d\ne0\) where the two free-orbit linear forms agree.
+The oriented and reversed sums of the two orbits satisfy one
+common proportionality, the same on each of the three parallel
+lines. The target proportionalities, however, are
+\(\omega^{[x,d]}\); these take three different values.
+
+The remaining four terms correct at most one such line pair. A term
+fixed by both actions is diagonal in the sense of an \((x,x,x)\)
+cell. A joint orbit of length three is either a cyclic orbit of
+conjugation-fixed cells, on at most one line, or a cyclically stable
+conjugation orbit. In the latter case the three factor supports are
+in the same affine line: each is in an eigenspace for the sign-free
+order-three stabilizer of conjugations, and rotation identifies the
+supports up to diagonal phases. This accounts both for \(9+9+3+1\)
+and for four remaining conjugation singletons, on which rotation
+can at most cycle three terms. At least one required proportionality
+is therefore impossible. This proves the algebraic part of
+Theorem~\ref{thm:sym}; it does not exclude the Weyl budget without
+cyclic factor symmetry.
+
+\subsection{Sign-cyclic block join}
+
+Index the three coordinates by sign labels
+\(u_0=(1,0),u_1=(0,1),u_2=0\) in \(\F_2^2\). An element \(h\in K\)
+acts by conjugation with \(\diag((-1)^{h\cdot u_i})\).
+The grade of \(E_{ij}\) is \(g_{ij}=u_i+u_j\); the grade space
+\(V_0\) is the diagonal space, and each other \(V_g\) is spanned
+by two opposite matrix units. Write \(A_g\) for a grade component
+and \(\T_{abc}\) for the corresponding block of \eqref{eq:cyclic}.
+In particular the targets are given without any basis choices
+beyond the matrix units by
+\[
+ \T_{abc}=\sum_{(g_{ij},g_{jk},g_{ki})=(a,b,c)}
+                         E_{ij}\otimes E_{jk}\otimes E_{ki}.
+\]
+
+For \(1+3+6+12\) use one fixed cube \(\lambda v^{\otimes3}\),
+\(v\in V_0\), and three seeds \(t=A\otimes B\otimes C\).
+The 12-seed is arbitrary. For the 6-seed take a sign subgroup of
+order two and a single eigenspace for each vector, with product of
+signs positive. The eigenspace dimensions are five and four, giving
+13 parameters for \(+++\) and 11 for \(+--\) up to rotation.
+For the 3-seed choose three single grades of zero sum, giving at
+most seven parameters. These forms follow by fixing the simple
+under its sign stabilizer; the stabilizers of orders two and four
+in the respective orbits are sign subgroups. A fixed cube has
+trivial sign grade because cubing a sign character does not change
+it. Including its three parameters gives at most 48.
+
+Write \(n_t=4,2,1\) for the three sign coset counts, in decreasing
+orbit size. On \(a+b+c=0\) the equations are
+\begin{equation}
+ \T_{abc}=(\lambda v^{\otimes3})_{abc}
+   +\sum_t n_t\bigl(A_a\otimes B_b\otimes C_c
+       +B_a\otimes C_b\otimes A_c+C_a\otimes A_b\otimes B_c\bigr).
+ \label{eq:signsystem}
+\end{equation}
+This is the cyclic sum of each sign coset sum; the coset signs
+cancel on noninvariant blocks. There are 11 cyclic entries on
+\(000\), 36 entries from the three \(0gg\) blocks, and 16 entries
+from the two cyclic orders of distinct nonzero grades, giving 63.
+Over \(\F_3\) a cyclic sum vanishes at every \((e,e,e)\) coordinate.
+On diagonal units \(d_i=E_{ii}\) this forces
+\(\lambda v_{ii}^3=1\) for all \(i\), hence the fixed tensor is
+\(I^{\otimes3}\).
+
+If the 6-seed has signs \(+--\), the 3-seed must have grades
+\(000\). Otherwise the sole remaining contribution to
+\(\sum_i d_i^{\otimes3}-I^{\otimes3}\) is a scalar multiple of
+one cyclic sum of a simple. Such a sum, if symmetric, has mode
+rank at most two: subtracting its reversal gives the alternating
+tensor of its three vectors, so they are dependent. But contraction
+of the required difference on its diagonal input is
+\(\diag(x_i)-(\sum x_i)\mathbf1\mathbf1^t\), injective in \(x\).
+The required mode rank is three.
+
+For precision, the following block-join procedure specifies the
+finite certificate. In a join of lists, records consist of a block
+value and all vector data producing that value; matching to a
+target means summing the values in \(\F_3\). Equal keys must retain
+all needed witnesses.
+\begin{enumerate}
+\item Loop over the sign subgroup, sign choices and homogeneous
+grade choices above, or their representatives under rotation and
+coordinate permutations. In the \(+++\) case, labeling the
+nonzero even grade \(3\), representatives for the 3-seed are
+\(000,033,011,123,132\), where \(1,2\) are the exchanged odd grades.
+\item Enumerate the three grade-zero vectors of each seed in its
+allowed spaces, using zero for a forbidden component. Join their
+\(000\) values in \eqref{eq:signsystem} to
+\(\T_{000}-I^{\otimes3}\). Per seed this takes at most \(3^9\)
+input records before scaling identifications.
+\item With these vectors fixed, for each \(g\ne0\) enumerate the
+three grade-\(g\) vectors per seed (at most \(3^6\) input records
+per seed). Join to \(\T_{0gg}\). These three joins are independent
+because their only shared vectors have grade zero.
+\item For one witness from each of the three joins test the two
+distinct-grade blocks in \eqref{eq:signsystem}. Accept if both
+agree. This tests every independent coordinate, and any solution
+supplies a record at every step.
+\end{enumerate}
+The exhaustive run gave zero acceptances in \(39\) ms. In the
+\(+++\) diagnostic testing unassisted grades, 22 of 5,292
+diagonal 12-seed records could solve grade 2 alone, and zero could
+solve both grades 1 and 2 alone. The latter is an unassisted-block
+test, not an assumption that both blocks must be unassisted in
+every subcase. The full join, including assisted blocks, gives the
+exclusion.
+
+\subsection{Grade rotation without factor rotation}
+
+Let \(\eta E_{ij}=E_{i+1,j+1}\) with indices modulo three, acting
+simultaneously on the slots, not permuting them. Then
+\(K\rtimes\langle\eta\rangle\simeq A_4\). Write
+\[
+ e_r=E_{r,r+1},\quad f_r=E_{r+1,r},\quad
+ G_r=\Span(e_r,f_r),\quad D_0=\Span(d_0,d_1,d_2).
+\]
+Here \(G_0\) is a nonzero sign grade, distinct from \(D_0\).
+The 4-seed has three circulant vectors in
+\(\Span(I,\sum e_r,\sum f_r)\); the 6-seed has three vectors in
+\(D_0\oplus G_0\); the 12-seed is unrestricted. Their parameters
+are respectively \(7,13,25\). These are the sign coset sums of a
+rotation-fixed seed, a positive-sign-stabilized seed and a general
+seed, with rotations applied as appropriate. The system on invariant
+grade blocks is the projection of
+\begin{equation}
+                 4t_4+2\sum_{r=0}^2\eta^r t_6+
+                           4\sum_{r=0}^2\eta^r t_{12}=\T
+ \label{eq:tetra}
+\end{equation}
+to those blocks. All other blocks vanish in the actual orbit sum.
+There are 9 diagonal-block coordinates modulo rotation, 36 from
+the three placements of \(D_0,G_0,G_0\), and 16 from the distinct
+grade orders modulo rotation. Thus the invariant dimension is 61.
+
+Unlike the preceding family, this system can satisfy the diagonal
+block and all three \(D_0,G_r,G_r\) blocks at once. With
+\(S=\sum e_r\) take the following triples over \(\F_3\):
+\[
+ \begin{array}{c|ccc}
+    & A&B&C\\ \hline
+ 4  &S&S&S\\
+ 6  &\tfrac12 d_1+e_0& f_0&e_0\\
+ 12 &d_0+e_1&d_0+e_0&d_0+f_0
+ \end{array}
+\]
+Only the last seed contributes to the diagonal block, giving
+\(\sum_i d_i^{\otimes3}\). At grade \(G_0\) the last two seeds
+give \(d_1\otimes f_0\otimes e_0+d_0\otimes e_0\otimes f_0\).
+Rotation gives the other two grades. This is a partial witness
+only; moving the diagonal slot is not a conjugation symmetry.
+
+Here is the full finite test for \eqref{eq:tetra}.
+\begin{enumerate}
+\item Enumerate the diagonal vectors of the three seeds, scalar
+multiples of \(I\) for the 4-seed, and join to the diagonal target
+using the nine coordinate representatives in \eqref{eq:tetra}.
+\item For each diagonal record use five contributors at \(G_0\):
+the 4-seed, the 6-seed, and the three rotations of the 12-seed.
+Write their weights as \(\mu_j\) as in \eqref{eq:tetra}. For the
+first placement form the three-row matrix with columns
+\(\mu_j d_j^A\), the weighted first-slot diagonal vectors.
+Solve for five rank-at-most-one \(2\times2\) matrices \(Q_j\):
+\[
+       \sum_j\mu_j d_j^A\otimes Q_j
+           =d_0\otimes e_0 f_0^t+d_1\otimes f_0 e_0^t .
+\]
+On the right \(e_0,f_0\) denote coordinate columns of \(G_0\).
+Pivot on independent columns. For each nonpivot enumerate zero
+and all nonzero rank-one matrices, \(1+8^2/2=33\) choices.
+Solve entrywise for the pivots, checking consistency and their
+ranks. Do the same for the other two placements, cyclically ordering
+the coordinates to put the diagonal first.
+\item Join the three solution lists by requiring, for each
+contributor, that the three matrices be
+\((bc^t,ca^t,ab^t)\) for the same two-vectors \(a,b,c\). The
+complete compatibility list, including zeros, is obtained from
+the \(3^6\) vector triples. Keep the witnesses. The three rotations
+of the free seed here encode its three separate off-diagonal grades;
+undo the rotations to recover those components.
+\item Test both distinct-grade blocks on the resulting seeds.
+The circulant and single-grade supports determine all their
+components elsewhere. Conversely any solution appears in this
+enumeration, since its pair matrices solve all three pivot systems
+with the stated compatibility.
+\end{enumerate}
+The unquotiented run recorded 69,390 diagonal joins, 33,114
+placement passes, 129 compatibility passes, and zero distinct-grade
+matches, in \(5.1\) s. The intermediate counts and timings here
+and in the sign-cyclic test are implementation diagnostics; the
+certificate in each case is exhaustion of the indicated finite
+equations. These computations finish Theorem~\ref{thm:sym}.
+
+\subsection{Conic rebasing and split pencils}
+
+For comparison with orbit tests, consider local changes of a
+decomposition, as in flip graphs \cite{KM} and geometric studies of
+decompositions \cite{BILR}. Suppose three terms have two-dimensional
+first and second spans, and the first-two-slot matrices
+\(D_l=a_lb_l^t\) form a basis of a hyperplane of \(M_2\). If its
+normal \(H\) is nonsingular, its rank-one points form a smooth
+conic: the equation is \(a^tHb=0\), hence
+\[
+                  [a]\in\PP^1,\qquad b=JH^ta,\qquad
+                  J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+After an invertible coordinate change this is the degree-two
+Veronese parametrization. Any three distinct points form a basis.
+For a new basis \(D'_m=\sum_l D_l U_{lm}\), set
+\(c'_m=\sum_l(U^{-1})_{ml}c_l\). Direct substitution preserves the
+three-term tensor. There are \(p+1\) conic points over \(\F_p\);
+the unordered basis counts are \(1,4,20\) for \(p=2,3,5\).
+Thus the move has no alternative unordered triple over \(\F_2\).
+
+A concise \(2\times2\times2\) regular pencil with invertible slice
+\(M_0\) collapses to two terms precisely when \(M_1M_0^{-1}\)
+is diagonalizable over the working field. Indeed a diagonalization
+\(P\diag(\lambda_i)P^{-1}\) uses the columns of \(P\) and the
+rows of \(P^{-1}M_0\) for both slices, with weights \(1,\lambda_i\).
+Conversely any two-term expression of the invertible slice has
+independent columns and rows and gives this diagonalization.
+For example, writing juxtaposition for a simple tensor and taking
+\(2s\ne0\), the following split identity is verified by expansion:
+\begin{align*}
+ &u_0v_0(w_0-w_1)+u_1v_1(s^2w_0-w_1)
+       +(u_0+u_1)(v_0+v_1)w_1\\
+ &\quad=\tfrac12(u_0+s u_1)(v_0+s v_1)(w_0+s^{-1}w_1)\\
+ &\qquad\quad+\tfrac12(u_0-s u_1)(v_0-s v_1)(w_0-s^{-1}w_1).
+\end{align*}
+Exploratory walks across \(\F_3,\F_5\), with approximately
+25.8 million flips and 150,373 conic rebasings, produced no
+length-22 identity. Numerical optimization of the Weyl
+\(9+9+3+1\) and tetrahedral systems over \(\C\) also produced
+no such identity. These observations carry no exhaustive
+nonexistence claim.
+
+\section{Verification and scope}
+
+The accompanying repository includes \nolinkurl{verify_all.py},
+a pure-Python standard-library verifier using exact rational
+arithmetic for the characteristic-zero matrix calculations. It
+checks the Vandermonde and invertible Koszul profiles, block-Hankel
+ranks, the unique-witness bad pair, scaled-Vandermonde Gale duality,
+the Castelnuovo bounds used here, and the Weyl trace phases
+represented by their exponents. The standalone C++20 programs
+\nolinkurl{solve_1_3_6_12_f3.cpp} and
+\nolinkurl{solve_a4_4_6_12_f3.cpp} implement the two exhaustive
+joins. The conic move explorer is \nolinkurl{conic_fp_hunter.cpp}.
+Finite examples illustrate the characteristic-zero calculations;
+the proofs for arbitrary configurations do not depend on sampling.
+
+The two main limitations are different. For exact lower bounds,
+a dependent nine-tuple invalidates the uniform Gale-space argument;
+\eqref{eq:wall} retains the unresolved configurations rather than
+discarding them. For constructions, the orbit tests exclude specified
+seed systems, not all decompositions with 22 summands. Neither
+limitation is removed by reduction between the coefficient fields.
+
+\section*{Author Contributions and Use of AI}
+Peiwei Wu and Qian Peng conceived the research program, posed the general-position lower-bound and odd-field rank-22 obstruction questions, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{ACGH}
+E.~Arbarello, M.~Cornalba, P.~A.~Griffiths, and J.~Harris,
+\emph{Geometry of Algebraic Curves}, Vol.~I,
+Grundlehren der mathematischen Wissenschaften 267, Springer, 1985.
+
+\bibitem{BILR}
+G.~Ballard, C.~Ikenmeyer, J.~M.~Landsberg, and N.~Ryder,
+The geometry of rank decompositions of matrix multiplication II:
+\(3\times3\) matrices,
+\emph{J. Pure Appl. Algebra} 223 (2019), 3205--3224,
+published online in 2018.
+
+\bibitem{Blaeser}
+M.~Bl\"aser, On the complexity of the multiplication of matrices of
+small formats, \emph{J. Complexity} 19 (2003), 43--60.
+
+\bibitem{CHL}
+A.~Conner, A.~Harper, and J.~M.~Landsberg,
+New lower bounds for matrix multiplication and the \(3\times3\)
+determinant, \href{https://arxiv.org/abs/1911.07981}{arXiv:1911.07981},
+2021 revision.
+
+\bibitem{Eisenbud}
+D.~Eisenbud, \emph{Commutative Algebra with a View Toward Algebraic
+Geometry}, Graduate Texts in Mathematics 150, Springer, 1995.
+
+\bibitem{KM}
+M.~Kauers and J.~Moosbauer, Flip graphs for matrix multiplication,
+in \emph{Proceedings of the 2023 International Symposium on
+Symbolic and Algebraic Computation}, ACM, 2023.
+
+\bibitem{Laderman}
+J.~D.~Laderman, A noncommutative algorithm for multiplying
+\(3\times3\) matrices using 23 multiplications,
+\emph{Bull. Amer. Math. Soc.} 82 (1976), 126--128.
+
+\bibitem{Landsberg}
+J.~M.~Landsberg, \emph{Tensors: Geometry and Applications},
+Graduate Studies in Mathematics 128, American Mathematical Society,
+2012.
+
+\bibitem{RR}
+I.~Rudich and L.-M.~Rousseau, Lower bound of 22 for \(3\times 3\) matrix
+multiplication over the integers,
+\href{https://arxiv.org/abs/2610.01639}{arXiv:2610.01639},
+October 2026.
+
+\bibitem{Smirnov}
+A.~V.~Smirnov, The bilinear complexity and practical algorithms for
+matrix multiplication, \emph{Comput. Math. Math. Phys.} 53 (2013),
+1781--1795.
+
+\bibitem{Strassen}
+V.~Strassen, Gaussian elimination is not optimal,
+\emph{Numer. Math.} 13 (1969), 354--356.
+
+\bibitem{Tomar}
+T.~S.~Tomar, The rank of \(3\times 3\) matrix multiplication over \(\F_2\)
+is 23,
+\href{https://arxiv.org/abs/2610.11823}{arXiv:2610.11823},
+October 2026.
+
+\end{thebibliography}
+\end{document}
